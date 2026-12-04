@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="Personal portfolio of P. Ratnakumari, a third-year Electronics and Communication Engineering student.">
+
+  <title>P. Ratnakumari | ECE Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #10213a;
+      --blue: #2563eb;
+      --cyan: #22c3d6;
+      --ink: #172033;
+      --muted: #65748b;
+      --paper: #f5f8fc;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* NAVIGATION */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 16px max(6vw, 22px);
+
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+
+      border-bottom: 1px solid #e7edf5;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #526178;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 510px;
+
+      display: grid;
+      place-items: center;
+
+      padding: 90px 22px;
+
+      color: white;
+      text-align: center;
+
+      background:
+        radial-gradient(
+          circle at 80% 15%,
+          rgba(34, 195, 214, 0.3),
+          transparent 28%
+        ),
+        linear-gradient(
+          135deg,
+          #10213a,
+          #173f70 65%,
+          #176c89
+        );
+    }
+
+    .hero-inner {
+      max-width: 900px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 176px;
+      height: 176px;
+
+      object-fit: cover;
+      object-position: center 28%;
+
+      border-radius: 50%;
+      border: 5px solid rgba(255, 255, 255, 0.88);
+
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+
+      padding: 7px 14px;
+
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+
+      color: #d5f7ff;
+
+      font-size: 0.85rem;
+      letter-spacing: 1.4px;
+
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 20px 0 8px;
+
+      font-size: clamp(2.7rem, 7vw, 5rem);
+      line-height: 1.08;
+    }
+
+    .hero p {
+      color: #dce9f7;
+
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+
+      margin: 12px auto 28px;
+    }
+
+    .button {
+      display: inline-block;
+
+      padding: 12px 22px;
+
+      border-radius: 10px;
+
+      background: var(--cyan);
+      color: #09243b;
+
+      text-decoration: none;
+      font-weight: 800;
+
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px #071b3538;
+    }
+
+    /* MAIN */
+    main {
+      width: min(1050px, 88%);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 74px 0 12px;
+      scroll-margin-top: 75px;
+    }
+
+    .section-label {
+      color: var(--blue);
+
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 5px 0 24px;
+
+      color: var(--navy);
+
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .about-card,
+    .edu-card,
+    .project-card,
+    .contact-card {
+
+      background: white;
+
+      border: 1px solid #e7edf5;
+      border-radius: 18px;
+
+      padding: 26px;
+
+      box-shadow: 0 12px 35px rgba(24, 52, 88, 0.055);
+    }
+
+    /* ABOUT */
+    .about-card p {
+      margin: 0;
+
+      color: var(--muted);
+
+      font-size: 1.06rem;
+    }
+
+    /* EDUCATION */
+    .edu-card {
+      display: flex;
+
+      gap: 18px;
+
+      align-items: flex-start;
+    }
+
+    .icon {
+      flex: 0 0 48px;
+
+      height: 48px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 14px;
+
+      background: #eaf2ff;
+      color: var(--blue);
+
+      font-size: 1.35rem;
+    }
+
+    .edu-card h3,
+    .project-card h3 {
+      margin: 0 0 5px;
+
+      color: var(--navy);
+    }
+
+    .edu-card p,
+    .project-card p {
+      margin: 0;
+
+      color: var(--muted);
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 18px;
+    }
+
+    .skill {
+      background: white;
+
+      border: 1px solid #e7edf5;
+      border-radius: 16px;
+
+      padding: 22px;
+
+      text-align: center;
+
+      font-weight: 750;
+
+      color: var(--navy);
+
+      box-shadow: 0 10px 28px rgba(24, 52, 88, 0.045);
+    }
+
+    .skill span {
+      display: block;
+
+      font-size: 1.6rem;
+
+      margin-bottom: 8px;
+    }
+
+    /* PROJECT */
+    .project-card {
+      border-left: 4px solid var(--cyan);
+    }
+
+    /* CONTACT */
+    .contact-card {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 18px;
+
+      flex-wrap: wrap;
+    }
+
+    .contact-card p {
+      margin: 0;
+
+      color: var(--muted);
+    }
+
+    .email {
+      color: var(--blue);
+
+      font-weight: 750;
+
+      text-decoration: none;
+
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 75px;
+
+      padding: 25px 20px;
+
+      text-align: center;
+
+      color: #91a0b5;
+
+      background: var(--navy);
+
+      font-size: 0.9rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 650px) {
+
+      .nav {
+        align-items: flex-start;
+
+        gap: 12px;
+
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 440px;
+      }
+
+      .skills {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding-top: 56px;
+      }
+
+      .edu-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="nav">
+
+    <div class="brand">
+      P. RATNAKUMARI
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#about">About</a>
+
+      <a href="#education">Education</a>
+
+      <a href="#skills">Skills</a>
+
+      <a href="#interests">Interest</a>
+
+      <a href="#contact">Contact</a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="hero-inner">
+
+      <img
+        class="profile-photo"
+        src="assets/ratnakumari-profile.jpg"
+        alt="P. Ratnakumari profile photo"
+      >
+
+      <span class="eyebrow">
+        Electronics &amp; Communication Engineering
+      </span>
+
+      <h1>
+        Hello, I'm<br>
+        P. Ratnakumari
+      </h1>
+
+      <p>
+        B.Tech 3rd Year Student<br>
+        Aditya College of Engineering and Technology
+      </p>
+
+      <a class="button" href="#about">
+        Explore My Portfolio
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+      <div class="section-label">
+        Introduction
+      </div>
+
+      <h2>
+        About Me
+      </h2>
+
+      <div class="about-card">
+
+        <p>
+          I am a third-year B.Tech student in Electronics and
+          Communication Engineering at Aditya College of
+          Engineering and Technology. I am interested in
+          programming and electronics, and I am building my
+          technical knowledge in C, Python, and VLSI. I enjoy
+          learning about technology and exploring practical
+          topics in digital safety.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+      <div class="section-label">
+        Academic Background
+      </div>
+
+      <h2>
+        Education
+      </h2>
+
+      <div class="edu-card">
+
+        <div class="icon">
+          🎓
+        </div>
+
+        <div>
+
+          <h3>
+            Bachelor of Technology (B.Tech)
+          </h3>
+
+          <p>
+            <strong>Branch:</strong>
+            Electronics and Communication Engineering (ECE)
+          </p>
+
+          <p>
+            <strong>Year:</strong>
+            3rd Year
+          </p>
+
+          <p>
+            <strong>College:</strong>
+            Aditya College of Engineering and Technology
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+      <div class="section-label">
+        What I'm Learning
+      </div>
+
+      <h2>
+        Technical Skills
+      </h2>
+
+      <div class="skills">
+
+        <div class="skill">
+          <span>⌨️</span>
+          C Programming
+        </div>
+
+        <div class="skill">
+          <span>🐍</span>
+          Python
+        </div>
+
+        <div class="skill">
+          <span>◈</span>
+          VLSI
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- INTEREST -->
+
+    <section id="interests">
+
+      <div class="section-label">
+        Topic of Interest
+      </div>
+
+      <h2>
+        Digital Payment and Online Safety
+      </h2>
+
+      <div class="project-card">
+
+        <h3>
+          Digital Payment and Online Safety
+        </h3>
+
+        <p>
+          Exploring secure digital payment practices,
+          online awareness, and ways to help people use
+          digital services more safely.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+      <div class="section-label">
+        Get in Touch
+      </div>
+
+      <h2>
+        Contact Me
+      </h2>
+
+      <div class="contact-card">
+
+        <div>
+
+          <h3 style="margin:0 0 5px;color:#10213a">
+            Let's connect
+          </h3>
+
+          <p>
+            Feel free to reach out by email.
+          </p>
+
+        </div>
+
+        <a
+          class="email"
+          href="mailto:sindhupollipalli1234@gmail.com"
+        >
+          sindhupollipalli1234@gmail.com
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 P. Ratnakumari · Personal Portfolio
+  </footer>
+
+</body>
+
+</html>
